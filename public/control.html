@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Scoreboard Control</title>
+  <link rel="stylesheet" href="/scoreboard/assets/style.css">
+</head>
+<body class="control-page">
+  <header class="control-header">
+    <div>
+      <h1>Linux Scoreboard</h1>
+      <p id="status">Connecting</p>
+    </div>
+    <nav class="header-actions">
+      <a href="/scoreboard" target="_blank">Open HDMI Output</a>
+      <button id="resetMatch" type="button">Reset Match</button>
+    </nav>
+  </header>
+
+  <main class="control-layout">
+    <section class="control-section match-section">
+      <h2>Match</h2>
+      <div class="form-grid">
+        <label>Sport
+          <select id="sport">
+            <option value="basketball">Basketball</option>
+            <option value="netball">Netball</option>
+            <option value="indoor_soccer">Indoor Soccer</option>
+            <option value="volleyball">Volleyball</option>
+            <option value="soccer">Soccer</option>
+            <option value="waterpolo">Water Polo</option>
+            <option value="rugbyleague">Rugby League</option>
+            <option value="rugbyunion">Rugby Union</option>
+            <option value="afl">AFL</option>
+          </select>
+        </label>
+        <label>Title
+          <input id="title" type="text" maxlength="80">
+        </label>
+        <label>Venue
+          <input id="venue" type="text" maxlength="80">
+        </label>
+        <label>Period
+          <input id="periodLabel" type="text" maxlength="16">
+        </label>
+        <label>Theme
+          <select id="theme">
+            <option value="arena">Arena</option>
+            <option value="light">Light</option>
+            <option value="classic">Classic</option>
+          </select>
+        </label>
+        <label>Brightness
+          <input id="brightness" type="range" min="0.25" max="1" step="0.05">
+        </label>
+      </div>
+      <div class="toggle-row">
+        <label><input id="showClock" type="checkbox"> Show clock</label>
+        <label><input id="showLogos" type="checkbox"> Show logos</label>
+      </div>
+      <button id="saveSettings" type="button">Save Match Setup</button>
+    </section>
+
+    <section class="control-section scoring-section">
+      <h2>Scoring</h2>
+      <div class="score-controls">
+        <div>
+          <strong id="homeScoringLabel">HOME</strong>
+          <div class="score-number" id="homeScore">0</div>
+          <div class="button-row">
+            <button data-delta-side="home" data-delta="-1" type="button">-1</button>
+            <button data-delta-side="home" data-delta="1" type="button">+1</button>
+            <button data-delta-side="home" data-delta="2" type="button">+2</button>
+            <button data-delta-side="home" data-delta="3" type="button">+3</button>
+          </div>
+        </div>
+        <div>
+          <strong id="awayScoringLabel">AWAY</strong>
+          <div class="score-number" id="awayScore">0</div>
+          <div class="button-row">
+            <button data-delta-side="away" data-delta="-1" type="button">-1</button>
+            <button data-delta-side="away" data-delta="1" type="button">+1</button>
+            <button data-delta-side="away" data-delta="2" type="button">+2</button>
+            <button data-delta-side="away" data-delta="3" type="button">+3</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-section timer-section">
+      <h2>Clock</h2>
+      <div class="clock-readout" id="clockReadout">10:00</div>
+      <div class="timer-inputs">
+        <label>Minutes
+          <input id="clockMinutes" type="number" min="0" max="99">
+        </label>
+        <label>Seconds
+          <input id="clockSeconds" type="number" min="0" max="59">
+        </label>
+      </div>
+      <div class="button-row">
+        <button id="setClock" type="button">Set</button>
+        <button id="startClock" type="button">Start</button>
+        <button id="pauseClock" type="button">Pause</button>
+        <button id="resetClock" type="button">Reset 10:00</button>
+      </div>
+    </section>
+
+    <section class="control-section team-section">
+      <h2>Home Team</h2>
+      <div class="form-grid team-form">
+        <label>Name
+          <input id="homeName" type="text" maxlength="80">
+        </label>
+        <label>Short
+          <input id="homeShort" type="text" maxlength="8">
+        </label>
+        <label>Colour
+          <input id="homeColor" type="color">
+        </label>
+        <label>Logo
+          <input id="homeLogo" type="file" accept="image/*">
+        </label>
+      </div>
+    </section>
+
+    <section class="control-section team-section">
+      <h2>Away Team</h2>
+      <div class="form-grid team-form">
+        <label>Name
+          <input id="awayName" type="text" maxlength="80">
+        </label>
+        <label>Short
+          <input id="awayShort" type="text" maxlength="8">
+        </label>
+        <label>Colour
+          <input id="awayColor" type="color">
+        </label>
+        <label>Logo
+          <input id="awayLogo" type="file" accept="image/*">
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/scoreboard/assets/control.js"></script>
+</body>
+</html>

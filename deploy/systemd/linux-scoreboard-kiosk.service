@@ -1,0 +1,15 @@
+[Unit]
+Description=Linux Scoreboard Chromium Kiosk
+After=graphical-session.target linux-scoreboard.service
+Wants=linux-scoreboard.service
+
+[Service]
+Type=simple
+Environment=DISPLAY=:0
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/bin/chromium-browser --kiosk --noerrdialogs --disable-infobars --disable-session-crashed-bubble http://localhost:3000/scoreboard
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

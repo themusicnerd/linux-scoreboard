@@ -1,0 +1,6 @@
+node_modules/
+data/state.json
+data/logos/*
+!.gitkeep
+.env
+npm-debug.log*

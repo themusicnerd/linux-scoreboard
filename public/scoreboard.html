@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux Scoreboard</title>
+  <link rel="stylesheet" href="/scoreboard/assets/style.css">
+</head>
+<body class="output-page">
+  <main id="scoreboard" class="scoreboard-output theme-arena">
+    <section class="scoreboard-meta">
+      <div id="title" class="event-title">Home Game</div>
+      <div id="venue" class="event-venue">Ubuntu HDMI Output</div>
+    </section>
+
+    <section class="team-strip">
+      <article class="team-panel home-panel">
+        <div id="homeLogo" class="team-logo fallback-logo">HOME</div>
+        <div class="team-text">
+          <div id="homeShort" class="team-short">HOME</div>
+          <div id="homeName" class="team-name">Home Team</div>
+        </div>
+        <div id="homeScore" class="score-value">0</div>
+      </article>
+
+      <article class="center-panel">
+        <div id="period" class="period-label">Q1</div>
+        <div id="clock" class="clock-value">10:00</div>
+        <div id="sport" class="sport-label">BASKETBALL</div>
+      </article>
+
+      <article class="team-panel away-panel">
+        <div id="awayScore" class="score-value">0</div>
+        <div class="team-text away-text">
+          <div id="awayShort" class="team-short">AWAY</div>
+          <div id="awayName" class="team-name">Away Team</div>
+        </div>
+        <div id="awayLogo" class="team-logo fallback-logo">AWAY</div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module">
+    import { onState, formatClock } from "/scoreboard/assets/client.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    function setLogo(node, team, showLogos) {
+      node.innerHTML = "";
+      node.classList.toggle("is-hidden", !showLogos);
+      if (!showLogos) return;
+      if (team.logoUrl) {
+        const img = document.createElement("img");
+        img.src = team.logoUrl;
+        img.alt = "";
+        node.appendChild(img);
+        node.classList.remove("fallback-logo");
+      } else {
+        node.textContent = team.short || "";
+        node.classList.add("fallback-logo");
+      }
+    }
+
+    onState((state) => {
+      const root = $("scoreboard");
+      root.className = `scoreboard-output theme-${state.theme || "arena"}`;
+      root.style.setProperty("--home-color", state.home.color);
+      root.style.setProperty("--away-color", state.away.color);
+      root.style.setProperty("--brightness", state.brightness);
+
+      $("title").textContent = state.title;
+      $("venue").textContent = state.venue;
+      $("period").textContent = state.periodLabel;
+      $("clock").textContent = formatClock(state.clockSeconds);
+      $("clock").classList.toggle("is-hidden", !state.showClock);
+      $("sport").textContent = String(state.sport || "").replace(/_/g, " ").toUpperCase();
+
+      $("homeShort").textContent = state.home.short;
+      $("homeName").textContent = state.home.name;
+      $("homeScore").textContent = state.score.home;
+      setLogo($("homeLogo"), state.home, state.showLogos);
+
+      $("awayShort").textContent = state.away.short;
+      $("awayName").textContent = state.away.name;
+      $("awayScore").textContent = state.score.away;
+      setLogo($("awayLogo"), state.away, state.showLogos);
+    });
+  </script>
+</body>
+</html>

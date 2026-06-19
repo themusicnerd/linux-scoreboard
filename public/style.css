@@ -1,0 +1,351 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+.header-actions a {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: #1f2937;
+  color: #f8fafc;
+  padding: 0 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.header-actions a:hover {
+  background: #334155;
+}
+
+.output-page {
+  overflow: hidden;
+  background: #000;
+}
+
+.scoreboard-output {
+  --home-color: #0f766e;
+  --away-color: #b91c1c;
+  --brightness: 1;
+  width: 100vw;
+  height: 100vh;
+  min-width: 960px;
+  min-height: 540px;
+  display: grid;
+  grid-template-rows: 1fr 2.1fr 0.8fr;
+  color: white;
+  filter: brightness(var(--brightness));
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--home-color), #000 38%), transparent 45%, color-mix(in srgb, var(--away-color), #000 38%)),
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.14), transparent 34%),
+    #06080b;
+}
+
+.theme-light {
+  color: #111827;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--home-color), #fff 58%), transparent 48%, color-mix(in srgb, var(--away-color), #fff 58%)),
+    #f8fafc;
+}
+
+.theme-classic {
+  background:
+    linear-gradient(90deg, var(--home-color), #111827 46%, #111827 54%, var(--away-color)),
+    #111827;
+}
+
+.scoreboard-meta {
+  align-self: end;
+  text-align: center;
+  padding: 4vh 5vw 1vh;
+}
+
+.event-title {
+  font-size: clamp(34px, 4.8vw, 82px);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.event-venue {
+  margin-top: 12px;
+  font-size: clamp(18px, 2vw, 34px);
+  font-weight: 700;
+  opacity: 0.76;
+}
+
+.team-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.32fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 2vh 4vw;
+}
+
+.team-panel,
+.center-panel {
+  min-width: 0;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.46);
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.36);
+}
+
+.team-panel {
+  display: grid;
+  grid-template-columns: minmax(92px, 0.28fr) minmax(0, 1fr) minmax(150px, 0.42fr);
+  gap: 2vw;
+  align-items: center;
+  padding: 28px;
+}
+
+.away-panel {
+  grid-template-columns: minmax(150px, 0.42fr) minmax(0, 1fr) minmax(92px, 0.28fr);
+}
+
+.team-logo {
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.team-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.fallback-logo {
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.11);
+  font-size: clamp(20px, 2vw, 34px);
+  font-weight: 900;
+}
+
+.team-short {
+  font-size: clamp(44px, 6vw, 104px);
+  font-weight: 950;
+  line-height: 0.92;
+}
+
+.team-name {
+  margin-top: 14px;
+  font-size: clamp(18px, 2vw, 36px);
+  font-weight: 750;
+  opacity: 0.82;
+}
+
+.away-text {
+  text-align: right;
+}
+
+.score-value {
+  font-size: clamp(96px, 13vw, 230px);
+  font-weight: 950;
+  line-height: 0.88;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.center-panel {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 28px 18px;
+  text-align: center;
+}
+
+.period-label {
+  font-size: clamp(28px, 3vw, 52px);
+  font-weight: 900;
+}
+
+.clock-value {
+  margin-top: 20px;
+  font-size: clamp(54px, 6.4vw, 112px);
+  font-weight: 950;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.sport-label {
+  margin-top: 22px;
+  font-size: clamp(15px, 1.3vw, 24px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.control-page {
+  min-height: 100vh;
+  background: #0b1120;
+  color: #e5e7eb;
+}
+
+.control-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 18px 24px;
+  background: #111827;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.control-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.control-header p {
+  margin: 4px 0 0;
+  color: #9ca3af;
+}
+
+.header-actions,
+.button-row,
+.toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.control-layout {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.control-section {
+  grid-column: span 3;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: #111827;
+  padding: 18px;
+}
+
+.match-section {
+  grid-column: span 4;
+}
+
+.scoring-section,
+.timer-section {
+  grid-column: span 2;
+}
+
+.control-section h2 {
+  margin: 0 0 14px;
+  font-size: 17px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: #020617;
+  color: #f8fafc;
+  padding: 0 10px;
+}
+
+input[type="color"] {
+  padding: 3px;
+}
+
+input[type="range"] {
+  padding: 0;
+}
+
+.toggle-row {
+  margin: 14px 0;
+}
+
+.toggle-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-row input {
+  width: 18px;
+  min-height: 18px;
+}
+
+.score-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.score-number,
+.clock-readout {
+  margin: 8px 0 12px;
+  font-size: 54px;
+  font-weight: 950;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+  .control-header,
+  .control-layout,
+  .form-grid,
+  .score-controls {
+    display: block;
+  }
+
+  .control-section,
+  .header-actions,
+  .form-grid label,
+  .score-controls > div {
+    margin-top: 14px;
+  }
+}

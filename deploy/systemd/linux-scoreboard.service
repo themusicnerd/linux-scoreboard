@@ -1,0 +1,19 @@
+[Unit]
+Description=Linux Scoreboard Node Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/linux-scoreboard
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=SCOREBOARD_DATA_DIR=/var/lib/linux-scoreboard
+ExecStart=/usr/bin/node /opt/linux-scoreboard/server.js
+Restart=always
+RestartSec=3
+User=scoreboard
+Group=scoreboard
+
+[Install]
+WantedBy=multi-user.target
