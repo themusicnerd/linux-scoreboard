@@ -91,6 +91,9 @@ function normalizeTeam(raw, fallback) {
 function normalizeState(raw) {
   const fallback = defaultState();
   const source = raw && typeof raw === "object" ? raw : {};
+  const clockStartedAt = source.clockStartedAt === null || source.clockStartedAt === undefined
+    ? null
+    : Number(source.clockStartedAt);
   const normalized = {
     ...fallback,
     product: cleanText(source.product, fallback.product),
@@ -100,7 +103,7 @@ function normalizeState(raw) {
     periodLabel: cleanText(source.periodLabel, fallback.periodLabel).slice(0, 16),
     clockSeconds: Math.round(clampNumber(source.clockSeconds, 0, 99 * 60 + 59, fallback.clockSeconds)),
     clockRunning: Boolean(source.clockRunning),
-    clockStartedAt: Number.isFinite(Number(source.clockStartedAt)) ? Number(source.clockStartedAt) : null,
+    clockStartedAt: Number.isFinite(clockStartedAt) && clockStartedAt > 0 ? clockStartedAt : null,
     showClock: source.showClock !== false,
     showLogos: source.showLogos !== false,
     theme: ["arena", "light", "classic"].includes(source.theme) ? source.theme : fallback.theme,
